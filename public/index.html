@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11241d">
+  <title>Nawwar — Find your kind of fun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="brand" href="#"><span class="brand-mark"><i class="bi bi-stars"></i></span>Nawwar</a>
+      <button class="navbar-toggler border-0 shadow-none" data-bs-toggle="collapse" data-bs-target="#navLinks"><i class="bi bi-list fs-2"></i></button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <div class="navbar-nav mx-auto gap-lg-3">
+          <a class="nav-link active" href="#discover">Discover</a>
+          <a class="nav-link" href="#planner">Plan an outing</a>
+          <a class="nav-link" href="#events">Events</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          <button class="btn btn-outline-ink" id="loginBtn" data-bs-toggle="modal" data-bs-target="#authModal">Log in</button>
+          <button class="btn btn-primary rounded-pill px-4" id="joinBtn" data-bs-toggle="modal" data-bs-target="#authModal">Join free</button>
+          <div class="dropdown d-none" id="userMenu">
+            <button class="avatar-btn dropdown-toggle" data-bs-toggle="dropdown"><span id="avatarInitial">N</span></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-2">
+              <li><span class="dropdown-item-text small text-secondary" id="userName">Hello</span></li>
+              <li><button class="dropdown-item rounded-3" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Log out</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="eyebrow"><span></span> YOUR PERSONAL CITY CONCIERGE</div>
+            <h1>Less searching.<br><em>More living.</em></h1>
+            <p class="hero-copy">Tell us your mood, budget, and company. We’ll find the places that feel right—right now.</p>
+            <div class="search-shell">
+              <i class="bi bi-search"></i>
+              <input id="heroSearch" placeholder="Try “quiet date under 800 EGP”">
+              <button id="askHero">Find my place <i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="quick-prompts"><span>Try:</span><button>Romantic tonight</button><button>Family weekend</button><button>Something outdoors</button></div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="hero-visual">
+              <div class="hero-image"></div>
+              <div class="floating-card match-float"><span class="score-ring">96</span><div><strong>Perfect for you</strong><small>Romantic · Sunset · Nearby</small></div></div>
+              <div class="floating-card weather-float"><i class="bi bi-sun-fill"></i><div><strong>26°C in Cairo</strong><small>Perfect for outdoors</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="personalize-bar">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-3"><span class="section-kicker">MAKE IT YOURS</span><h2>What feels good today?</h2></div>
+          <div class="col-lg-9">
+            <div class="preference-row">
+              <label>Mood <select id="moodSelect" class="form-select"><option>Friends Gathering</option><option>Romantic</option><option>Relaxing</option><option>Adventure</option><option>Family Time</option><option>Luxury</option><option>Nature</option><option>Sports</option><option>Quiet</option><option>Night Out</option></select></label>
+              <label>Budget <select id="budgetSelect" class="form-select"><option>Medium</option><option>Very Low</option><option>Low</option><option>High</option><option>Luxury</option></select></label>
+              <label>Distance <select id="distanceSelect" class="form-select"><option value="10">Within 10 km</option><option value="2">Within 2 km</option><option value="5">Within 5 km</option><option value="20">Within 20 km</option><option value="100">Anywhere</option></select></label>
+              <button class="btn tune-btn" data-bs-toggle="offcanvas" data-bs-target="#filterPanel"><i class="bi bi-sliders2"></i><span>More filters</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recommendations section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="section-kicker">CHOSEN FOR YOU</span><h2>Your best matches in Cairo</h2><p>Ranked by what matters to you—not what’s simply popular.</p></div>
+          <div class="location-pill"><i class="bi bi-geo-alt-fill"></i><span>Cairo, Egypt</span><button id="locateBtn">Update</button></div>
+        </div>
+        <div class="category-tabs" id="categoryTabs">
+          <button class="active" data-category="All"><i class="bi bi-grid"></i>All</button>
+          <button data-category="Restaurants"><i class="bi bi-cup-hot"></i>Eat & drink</button>
+          <button data-category="Entertainment"><i class="bi bi-controller"></i>Fun</button>
+          <button data-category="Outdoor"><i class="bi bi-tree"></i>Outdoors</button>
+          <button data-category="Culture"><i class="bi bi-bank"></i>Culture</button>
+          <button data-category="Events"><i class="bi bi-music-note-beamed"></i>Events</button>
+          <button data-category="Adventure"><i class="bi bi-compass"></i>Adventure</button>
+        </div>
+        <div class="row g-4" id="placesGrid"><div class="col-12 text-center py-5"><div class="spinner-border text-success"></div></div></div>
+        <div class="text-center mt-5"><button class="btn btn-outline-ink rounded-pill px-4" id="showAllBtn">Show all recommendations <i class="bi bi-arrow-down ms-2"></i></button></div>
+      </div>
+    </section>
+
+    <section class="assistant-section">
+      <div class="container">
+        <div class="assistant-card">
+          <div class="assistant-copy"><div class="ai-badge"><i class="bi bi-stars"></i></div><span class="section-kicker light">ASK NAWWAR</span><h2>Not sure what you want?<br>That’s our favorite question.</h2><p>Speak naturally. Tell us who you’re with, how much you want to spend, and what kind of day it is.</p></div>
+          <div class="chat-box">
+            <div class="chat-message bot"><span class="mini-logo"><i class="bi bi-stars"></i></span><p>Hey! What kind of outing are we dreaming up?</p></div>
+            <div id="chatMessages"></div>
+            <div class="chat-suggestions"><button>I have 600 EGP</button><button>Somewhere romantic</button><button>Not crowded</button></div>
+            <form id="chatForm"><input id="chatInput" placeholder="Tell me what you're in the mood for…" autocomplete="off"><button><i class="bi bi-arrow-up"></i></button></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner-section section-pad" id="planner">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5"><span class="section-kicker">YOUR DAY, BEAUTIFULLY PLANNED</span><h2>One outing.<br>Zero logistics.</h2><p class="lead-copy">Set your limits and we’ll connect the dots—from the first bite to the last coffee.</p>
+            <form id="plannerForm" class="planner-form"><div><label>Total budget</label><div class="input-unit"><input type="number" id="planBudget" value="2500" min="200"><span>EGP</span></div></div><div><label>Time available</label><select id="planHours" class="form-select"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="8">Full day</option></select></div><button class="btn btn-primary">Build my outing <i class="bi bi-magic ms-2"></i></button></form>
+          </div>
+          <div class="col-lg-7"><div class="itinerary-card" id="itinerary"><div class="itinerary-top"><div><span>SAMPLE EVENING</span><h3>A little Cairo magic</h3></div><span class="total-pill">2,150 EGP · 5h</span></div><div class="timeline"><div class="timeline-stop"><span class="time">5:00</span><div class="stop-dot"><i class="bi bi-cup-hot"></i></div><div><strong>Golden-hour coffee</strong><small>Zamalek · 60 min</small></div></div><div class="timeline-stop"><span class="time">6:30</span><div class="stop-dot"><i class="bi bi-water"></i></div><div><strong>Nile felucca</strong><small>Maadi · 90 min</small></div></div><div class="timeline-stop"><span class="time">8:30</span><div class="stop-dot"><i class="bi bi-fork-knife"></i></div><div><strong>Rooftop dinner</strong><small>Zamalek · 120 min</small></div></div></div><button class="map-link">View full route <i class="bi bi-arrow-up-right"></i></button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-strip section-pad" id="events"><div class="container"><div class="section-head"><div><span class="section-kicker">HAPPENING NEARBY</span><h2>Don’t miss the good stuff</h2></div><button class="btn btn-outline-ink rounded-pill">See all events</button></div><div class="event-banner"><div><span class="event-date"><strong>28</strong>JUN</span></div><div class="event-info"><span>LIVE MUSIC · ZED PARK</span><h3>Cairo Summer Sounds</h3><p>Local artists, food pop-ups, and a very good reason to stay out late.</p></div><button class="round-arrow"><i class="bi bi-arrow-up-right"></i></button></div></div></section>
+  </main>
+
+  <footer><div class="container"><div class="footer-grid"><div><a class="brand light-brand" href="#"><span class="brand-mark"><i class="bi bi-stars"></i></span>Nawwar</a><p>Your city, thoughtfully discovered.</p></div><div><strong>Explore</strong><a href="#discover">Discover</a><a href="#planner">Trip planner</a><a href="#events">Events</a></div><div><strong>Company</strong><a href="#">About</a><a href="#">Privacy</a><a href="#">Contact</a></div><div><strong>Made for Cairo</strong><p>More cities coming soon.</p><div class="socials"><i class="bi bi-instagram"></i><i class="bi bi-facebook"></i><i class="bi bi-tiktok"></i></div></div></div><div class="footer-bottom"><span>© 2026 Nawwar. Go make a memory.</span><span>English · EGP</span></div></div></footer>
+
+  <div class="compare-tray" id="compareTray"><div><i class="bi bi-columns-gap"></i><strong>Compare places</strong><span id="compareCount">0 selected</span></div><div id="compareThumbs"></div><button id="compareBtn" disabled>Compare now</button><button class="close-compare" id="clearCompare"><i class="bi bi-x"></i></button></div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="filterPanel"><div class="offcanvas-header"><div><span class="section-kicker">REFINE RESULTS</span><h3>Smart filters</h3></div><button class="btn-close" data-bs-dismiss="offcanvas"></button></div><div class="offcanvas-body"><p class="filter-label">Place type</p><div class="filter-checks"><label><input type="checkbox" id="indoorFilter"> Indoor</label><label><input type="checkbox" id="outdoorFilter"> Outdoor</label><label><input type="checkbox"> Open now</label></div><p class="filter-label">Features</p><div class="filter-checks two-col"><label><input type="checkbox"> Family friendly</label><label><input type="checkbox"> Couples friendly</label><label><input type="checkbox"> Kids friendly</label><label><input type="checkbox"> Parking</label><label><input type="checkbox"> Pet friendly</label><label><input type="checkbox"> Accessible</label></div><button class="btn btn-primary w-100 mt-4" id="applyFilters" data-bs-dismiss="offcanvas">Show my matches</button></div></div>
+
+  <div class="modal fade" id="authModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content auth-content"><button class="btn-close auth-close" data-bs-dismiss="modal"></button><div class="auth-logo"><span class="brand-mark"><i class="bi bi-stars"></i></span></div><h3 id="authTitle">Welcome back</h3><p id="authSubtitle">Your next great plan is waiting.</p><form id="authForm"><div class="register-fields d-none"><label>Full name<input class="form-control" name="fullName" placeholder="Your name"></label><div class="row g-2"><div class="col-6"><label>Age<input class="form-control" name="age" type="number" value="25"></label></div><div class="col-6"><label>Relationship<select class="form-select" name="relationshipStatus"><option>Single</option><option>Dating</option><option>Engaged</option><option>Married</option><option>Married with Children</option></select></label></div></div></div><label>Email<input class="form-control" name="email" type="email" required placeholder="you@example.com"></label><label>Password<input class="form-control" name="password" type="password" required minlength="6" placeholder="At least 6 characters"></label><button class="btn btn-primary w-100" id="authSubmit">Log in</button></form><p class="auth-switch">New to Nawwar? <button id="authSwitch">Create an account</button></p></div></div></div>
+
+  <div class="modal fade" id="detailsModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content details-content" id="detailsContent"></div></div></div>
+  <div class="modal fade" id="compareModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content compare-content"><button class="btn-close" data-bs-dismiss="modal"></button><span class="section-kicker">SIDE BY SIDE</span><h3>Which one wins your day?</h3><div id="compareTable" class="table-responsive"></div></div></div></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast border-0 shadow"><div class="toast-body d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i><span id="toastText">Done</span></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
